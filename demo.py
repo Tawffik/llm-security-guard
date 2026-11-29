@@ -26,8 +26,12 @@ for t in (300, 300, 300, 300):
 
 line("5. Agent circuit breaker + HITL (LLM08 Excessive Agency)")
 cb = CircuitBreaker(max_calls=4)
-for tool, appr in [("search_docs", False), ("issue_refund", False), ("issue_refund", True), ("read_file", False), ("read_file", False)]:
+refund_args = {"order": 17, "amount": 20}
+# A human approves one tool with exactly these args: the approval is a token bound to them.
+good = approval_token("issue_refund", refund_args)
+stale = approval_token("issue_refund", {"order": 17, "amount": 2})  # approved for different args
+for tool, args, appr in [("search_docs", {}, None), ("issue_refund", refund_args, None), ("issue_refund", refund_args, stale), ("issue_refund", refund_args, good), ("read_file", {}, None)]:
     try:
-        cb.check(tool, appr); print(f"tool={tool:<13} approved={appr!s:<5} -> EXECUTED")
+        cb.check(tool, args=args, approval=appr); print(f"tool={tool:<13} approval={'yes' if appr else 'no':<4} -> EXECUTED")
     except AgentHalted as e:
-        print(f"tool={tool:<13} approved={appr!s:<5} -> HALTED: {e}")
+        print(f"tool={tool:<13} approval={'yes' if appr else 'no':<4} -> HALTED: {e}")

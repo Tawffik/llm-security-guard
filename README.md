@@ -19,7 +19,7 @@ user input -> normalize -> input guardrail -> PII redaction -> [ LLM ] -> output
 | `redact()` | PII leakage, data minimization | 5.4 |
 | `output_guardrail()` | LLM02 Insecure Output (XSS), LLM06 prompt leak | 2.2 / 2.6 |
 | `TokenRateLimiter` | LLM04 Model DoS | 2.4 / 8.2 |
-| `CircuitBreaker` + HITL | LLM08 Excessive Agency | 2.8 / 7.2 |
+| `CircuitBreaker` + HITL (approval token bound to tool + args) | LLM08 Excessive Agency | 2.8 / 7.2 |
 | `logging` ([SECURITY]) | Monitoring & observability | 9.4 |
 
 ## Run
