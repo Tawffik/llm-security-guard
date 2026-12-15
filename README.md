@@ -30,3 +30,6 @@ pip install pytest && pytest -v
 
 ## Limitations
 Regex rules can be bypassed by paraphrasing; no real LLM is connected; token estimates are supplied by the caller.
+
+## Author
+**Tawfik Soliman**, cybersecurity student. See also the [Web & API Pentest Portfolio](https://github.com/Tawffik/web-api-pentest-portfolio) and the [Zero Track Blog](https://tawffik.github.io/blog/).
